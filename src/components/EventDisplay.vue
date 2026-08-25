@@ -1,16 +1,23 @@
 <script setup>
-const props = defineProps({ registrationData: Object })
+const props = defineProps({
+  registrationData: { type: Object, default: null }
+})
 </script>
 
 <template>
-  <div>
-    <div v-if="props.registrationData">
-      {{ props.registrationData.participantName }} —
-      {{ props.registrationData.studentId }} —
-      {{ props.registrationData.event }} —
-      {{ props.registrationData.attendanceType }} —
-      {{ props.registrationData.email }}
+  <section>
+    <h2>Event Registered</h2>
+
+    <div v-if="registrationData">
+      <p><strong>Participant Name:</strong> {{ registrationData.participantName }}</p>
+      <p><strong>Student ID:</strong> {{ registrationData.studentId }}</p>
+      <p><strong>Event:</strong> {{ registrationData.event }}</p>
+      <p><strong>Attendance:</strong> {{ registrationData.attendanceType }}</p>
+      <p><strong>Email:</strong> {{ registrationData.email }}</p>
     </div>
-    <div v-else>No registration submitted.</div>
-  </div>
+
+    <div v-else>
+      <p>No registration submitted.</p>
+    </div>
+  </section>
 </template>
